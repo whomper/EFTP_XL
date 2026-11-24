@@ -14,7 +14,7 @@
   him when he has to decide something, with a short context and the
   decision. Findings: the information, your assessment, what he should
   do. Messages to the hub stay complete, with the evidence.
-  **Who decides what** (Erez, 2026-10-31; the guidelines' "Who
+  **Who decides what** (decided 2026-10-31; the guidelines' "Who
   decides what"). Erez's part, put to him before the work as a
   decision with a short context:
   - new programs and ideas, their core capabilities, and how they
@@ -32,11 +32,11 @@
   How it is made is the team's, without asking: code, structure,
   shared code, tests, measurements, fixes, docs and releases inside
   an approved phase.
-- **Push to `main` without asking** (Erez, 2026-10-18), once `make
+- **Push to `main` without asking** (decided 2026-10-18), once `make
   test` passes. A change to the docs alone (README, docs/, CLAUDE.md)
   takes the short path: pushed once it reads right, without `make
   test`.
-- **Release without asking** (Erez, 2026-10-23; XL guidelines 1.2).
+- **Release without asking** (decided 2026-10-23; XL guidelines 1.2).
   When work on `main` is ready, release it as soon as its checks pass
   ("No regressions", below, with the results sent to the hub first):
   don't wait for a yes, and don't collect work for a later release.
@@ -46,10 +46,9 @@
   goes to him before the work; the release itself is not part of it. A
   change to the docs alone needs no release of its own: it goes out
   with the next one.
-- **No regressions** (Erez, 2026-11-17; AERA-Atari a22574e: "we need
-  to be extra careful with regression issues as there are users of
-  our software. This means testing across all configurations", "make
-  sure we don't loose performance"). A code candidate goes through:
+- **No regressions** (decided 2026-11-17; AERA-Atari a22574e): the
+  software has users, so a release must not break any configuration
+  or lose performance. A code candidate goes through:
   `make test`, eftpgate included; the atari800 runs on every machine
   and DOS EFTP_XL supports (XL and 800, BASIC on and off, SpartaDOS
   3.2 and DOS 2.5), MAC/65 included (the cartridge kept where the
@@ -98,11 +97,11 @@
   `git commit --author="AERA | Erez Yaary <yaary@me.com>"`, with Claude as
   the signing committer (AERA-Atari, `standards/GITHUB-IDENTITY.md`).
 
-## Maintenance mode (Erez, 1 Nov 2026; changed 17 Nov 2026)
+## Maintenance mode (decided 1 Nov 2026; changed 17 Nov 2026)
 
 EFTP_XL is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari, ATARI-XL-GUIDELINES.md, section 10). Until Erez ends it:
 - No new features and no speed rounds of its own.
-- Every family rule holds as for the focus apps (Erez, 17 Nov 2026: "all applications must adhere to family rules and be notified. We will review whether they need to issue a release."). The hub notifies EFTP_XL of each new or changed XL rule and each `xl/` fix: adopt the rule, or sync `xl/` with `tools/sync-xl.sh`, then run `make test` and the atari800 runs.
+- Every family rule holds as for the focus apps (decided 17 Nov 2026). The hub notifies EFTP_XL of each new or changed XL rule and each `xl/` fix: adopt the rule, or sync `xl/` with `tools/sync-xl.sh`, then run `make test` and the atari800 runs.
 - Whether such a change needs a release is reviewed with Erez: send the hub the candidate and what changed, and release when he says so.
 - A fault fix (security, data loss, a crash or breakage, something outside that stops it working) always gets a release, at once, and its notes say why.
 - Nothing runs in the background; the session waits for Erez or the hub.
