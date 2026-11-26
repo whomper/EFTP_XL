@@ -36,12 +36,19 @@
   test` passes. A change to the docs alone (README, docs/, CLAUDE.md)
   takes the short path: pushed once it reads right, without `make
   test`.
-- **Release without asking** (decided 2026-10-23; XL guidelines 1.2).
-  When work on `main` is ready, release it as soon as its checks pass
-  ("No regressions", below, with the results sent to the hub first):
-  don't wait for a yes, and don't collect work for a later release.
-  After it, give Erez the link in one line, with anything he has to
-  do, and send the hub the link. Roll back a bad release the same
+- **Release without asking** (decided 2026-10-23; XL guidelines 1.2),
+  **fewer releases, each carrying more** (decided 2026-11-26; AERA-Atari
+  9da7632). Changes gather on `main` and go out together when a body
+  of work is complete: the fixes known at the time and the phase's
+  features, as one candidate through "No regressions" (below) and the
+  hub's family check, with the results sent to the hub first; no yes
+  is needed. The one exception: a fault that loses or damages data, a
+  security fault, or a crash or breakage that stops users working
+  goes out on its own at once, with only that fix, and its notes say
+  why. A fault a user reports is fixed with its test case but rides
+  the next release unless it is one of those; so do the hub's shared
+  fixes, unless the hub names one as the exception. After a release,
+  give Erez the link in one line, with anything he has to do, and send the hub the link. Roll back a bad release the same
   way, without asking. Erez's part ("Who decides what", above) still
   goes to him before the work; the release itself is not part of it. A
   change to the docs alone needs no release of its own: it goes out
@@ -103,6 +110,6 @@ EFTP_XL is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari,
 - No new features and no speed rounds of its own.
 - Every family rule holds as for the focus apps (decided 17 Nov 2026). The hub notifies EFTP_XL of each new or changed XL rule and each `xl/` fix: adopt the rule, or sync `xl/` with `tools/sync-xl.sh`, then run `make test` and the atari800 runs.
 - Whether such a change needs a release is reviewed with Erez: send the hub the candidate and what changed, and release when he says so.
-- A fault fix (security, data loss, a crash or breakage, something outside that stops it working) always gets a release, at once, and its notes say why.
+- A fault that loses or damages data, a security fault, or a crash or breakage that stops users working (something outside included) gets a release of its own, at once, and its notes say why; other fixes ride the next release.
 - Nothing runs in the background; the session waits for Erez or the hub.
 - Only Erez's explicit word ends this mode. The hub passes it on quoting him.
