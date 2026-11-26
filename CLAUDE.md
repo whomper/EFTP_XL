@@ -47,8 +47,14 @@
   goes out on its own at once, with only that fix, and its notes say
   why. A fault a user reports is fixed with its test case but rides
   the next release unless it is one of those; so do the hub's shared
-  fixes, unless the hub names one as the exception. After a release,
-  give Erez the link in one line, with anything he has to do, and send the hub the link. Roll back a bad release the same
+  fixes, unless the hub names one as the exception. **Nothing known
+  is left in a queue behind a release** (decided 2026-11-26; AERA-Atari
+  bf0b8d5, c8429a7): before release, fold in every known fault and
+  pending item that can be done within a few days; the candidate
+  message to the hub lists what was left out and why, and a reported
+  fault that is waiting goes into the release being prepared. After a
+  release, give Erez the link in one line, with anything he has to
+  do, and send the hub the link. Roll back a bad release the same
   way, without asking. Erez's part ("Who decides what", above) still
   goes to him before the work; the release itself is not part of it. A
   change to the docs alone needs no release of its own: it goes out
