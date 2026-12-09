@@ -20,7 +20,7 @@ The full manual: setting up, the screen and its keys, sending files and folders,
    the folder on the server to start in (blank: the one the server logs
    you in to), the folder on the Atari (e.g. `D1:>DOWNLOAD>`; blank: the
    one shown), how files are sent (**Files**, below) and the
-   **Protocol**: FTP, or SFTP or FTPS through the Pi gateway
+   **Protocol**: FTP, or SFTP or FTPS through the AERA Gateway
    ([below](#sftp-and-ftps)). A name holds up to 15 characters, the
    server 31, the user and the password 19 each, the server's folder 39
    and the Atari's 23. RETURN on a site connects.
@@ -134,7 +134,7 @@ Notes:
   `EFTPXL.CFG` and nothing reads it back.
 - `EFTPXL.CFG` starts with a note on what it is; lines that start with
   `;` are notes, and EFTP_XL skips them. A line that starts with `@` is
-  the Pi gateway (`@192.168.1.5:2121`). It holds up to 8 sites, as long
+  the AERA Gateway (`@192.168.1.5:2121`). It holds up to 8 sites, as long
   as their lines fit in 640 bytes (about 80 each).
 
 ## How it reaches the servers
@@ -159,29 +159,30 @@ mkdir -p ~/AtariShare
 FTP is unencrypted: the user, the password and the files go across in
 plain text, so only use it on your home network. For servers on the
 internet use SFTP or FTPS, below. (2121, pyftpdlib's own default port,
-is the Pi gateway's, hence 2100 above.)
+is the AERA Gateway's, hence 2100 above.)
 
 ### SFTP and FTPS
 
 SSH and TLS are far beyond a 6502, so for SFTP and FTPS servers EFTP_XL
-goes through the AERA Pi gateway: `eftpgate`, from
-[AERA-Gateway](https://github.com/whomper/AERA-Gateway), on a Raspberry
-Pi on your home network. The Atari speaks plain FTP to the Pi, and the
-Pi speaks SFTP or FTPS to the server, checking its certificate or SSH
-key. It is the same gateway EFTP uses on the ST.
+goes through `eftpgate` in the AERA Gateway
+([AERA-Gateway](https://github.com/whomper/AERA-Gateway#readme)), on
+your home network. The Atari speaks plain FTP to the Gateway, and the
+Gateway speaks SFTP or FTPS to the server, checking its certificate or
+SSH key. It is the same Gateway EFTP uses on the ST.
 
 ```
-Atari (EFTP_XL) --plain FTP, home network--> Pi (eftpgate) --SFTP or FTPS--> the server
+Atari (EFTP_XL) --plain FTP, home network--> AERA Gateway (eftpgate) --SFTP or FTPS--> the server
 ```
 
-1. On the Pi, from AERA-Gateway: `sudo gateway/aera-gateway install ftp`
+1. Set up the AERA Gateway with its FTP gateway, as
+   [its README](https://github.com/whomper/AERA-Gateway#readme) says
    (port 2121, and 30000-30099 for data).
-2. In EFTP_XL's sites (^K), ^G sets the gateway: the Pi's address, and
+2. In EFTP_XL's sites (^K), ^G sets the Gateway: its address, and
    `:port` if it isn't 2121 (`192.168.1.5`, or `192.168.1.5:2121`).
 3. Give the site the server's own name, port, user and password, and
    SFTP or FTPS as its **Protocol**.
 
-EFTP_XL then connects to the Pi and logs in as `sftp:user@server:port`
+EFTP_XL then connects to the Gateway and logs in as `sftp:user@server:port`
 (or `ftps:`), the way eftpgate takes it, with the site's password; you
 type none of that. Through the gateway a text file goes as FTP's text
 (TYPE A), so it gets the server's own line ends (LF on SFTP), and
