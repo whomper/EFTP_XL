@@ -145,6 +145,16 @@ CI (`.github/workflows/ci.yml`) builds the program and the disk
 (checking the disk gives the same program) and runs these on every
 push.
 
+**The timings.** `make timing` (`tools/timing.py`) runs the same
+transfers with this build and with the last release's `EFTPXL.COM`
+(fetched by `xl/tools/getrelease.py`): 20K and 64K binary and 20K text,
+down and up, with BASIC off and on. For each it gives the 6502 cycles
+the transfer takes, the seconds that is at 1.79 MHz, and the disk calls
+(D: OPEN, GET and PUT). The FujiNet there waits a moment for the
+server's bytes and the clock goes by instructions, so the counts are
+the same run after run. A case more than 1% over the release's cycles,
+or with more disk calls, is slower, and the release waits.
+
 **With the Atari's own software.** Before a release the program also
 runs in the [atari800](https://atari800.github.io) emulator (its
 library, driven by a script), with the Atari's own OS and DOS instead

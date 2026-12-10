@@ -13,7 +13,8 @@
 - **Talking with Erez.** No progress or in-between messages: write to
   him when he has to decide something, with a short context and the
   decision. Findings: the information, your assessment, what he should
-  do. Messages to the hub stay complete, with the evidence.
+  do. Messages to the AERA Orchestrator stay complete, with the
+  evidence.
   **Who decides what** (decided 2026-10-31; the guidelines' "Who
   decides what"). Erez's part, put to him before the work as a
   decision with a short context:
@@ -26,7 +27,7 @@
     release links, what is left, the next phase as a proposal), and
     the next phase starts when he says so;
   - priorities and conflicts between programs or sessions (through
-    the hub, with its options and recommendation);
+    the AERA Orchestrator, with its options and recommendation);
   - packages on the Pi and ports.
 
   How it is made is the team's, without asking: code, structure,
@@ -38,27 +39,27 @@
   test`.
 - **Release without asking** (decided 2026-10-23; XL guidelines 1.2),
   **fewer releases, each carrying more** (decided 2026-11-26; AERA-Atari
-  9da7632). Changes gather on `main` and go out together when a body
-  of work is complete: the fixes known at the time and the phase's
+  9da7632). Changes gather on `main` and go out together when a body of
+  work is complete: the fixes known at the time and the phase's
   features, as one candidate through "No regressions" (below) and the
-  hub's family check, with the results sent to the hub first; no yes
-  is needed. The one exception: a fault that loses or damages data, a
-  security fault, or a crash or breakage that stops users working
-  goes out on its own at once, with only that fix, and its notes say
-  why. A fault a user reports is fixed with its test case but rides
-  the next release unless it is one of those; so do the hub's shared
-  fixes, unless the hub names one as the exception. **Nothing known
-  is left in a queue behind a release** (decided 2026-11-26; AERA-Atari
-  bf0b8d5, c8429a7): before release, fold in every known fault and
-  pending item that can be done within a few days; the candidate
-  message to the hub lists what was left out and why, and a reported
-  fault that is waiting goes into the release being prepared. After a
-  release, give Erez the link in one line, with anything he has to
-  do, and send the hub the link. Roll back a bad release the same
-  way, without asking. Erez's part ("Who decides what", above) still
-  goes to him before the work; the release itself is not part of it. A
-  change to the docs alone needs no release of its own: it goes out
-  with the next one.
+  AERA Orchestrator's family check, with the results sent to it first;
+  no yes is needed. The one exception: a fault that loses or damages
+  data, a security fault, or a crash or breakage that stops users
+  working goes out on its own at once, with only that fix, and its notes
+  say why. A fault a user reports is fixed with its test case but rides
+  the next release unless it is one of those; so do the AERA
+  Orchestrator's shared fixes, unless it names one as the exception.
+  **Nothing known is left in a queue behind a release** (decided
+  2026-11-26; AERA-Atari bf0b8d5, c8429a7): before release, fold in
+  every known fault and pending item that can be done within a few days;
+  the candidate message to the AERA Orchestrator lists what was left out
+  and why, and a reported fault that is waiting goes into the release
+  being prepared. After a release, give Erez the link in one line, with
+  anything he has to do, and send the AERA Orchestrator the link. Roll
+  back a bad release the same way, without asking. Erez's part ("Who
+  decides what", above) still goes to him before the work; the release
+  itself is not part of it. A change to the docs alone needs no release
+  of its own: it goes out with the next one.
 - **No regressions** (decided 2026-11-17; AERA-Atari a22574e): the
   software has users, so a release must not break any configuration
   or lose performance. A code candidate goes through:
@@ -66,9 +67,13 @@
   and DOS EFTP_XL supports (XL and 800, BASIC on and off, SpartaDOS
   3.2 and DOS 2.5), MAC/65 included (the cartridge kept where the
   session can get it again, never in git); and the transfer timings
-  against the last release, with nothing slower. Then send the hub
-  the candidate and the results before releasing. A fault a user
-  reports becomes a test in the release that fixes it.
+  against the last release, with nothing slower (`make timing`).
+  Then send the AERA Orchestrator the candidate and the results before
+  releasing. A fault a user reports becomes a test in the release
+  that fixes it. **A feature ships whole** (decided 2026-12-06;
+  AERA-Atari fc654ca): a body of work is never split across releases
+  to get part of it out sooner; it goes out complete, with the fixes
+  made meanwhile.
 - **Only formal releases leave the build machine.** Erez gets vX.Y
   releases made by the Release workflow from `main`, nothing else: no
   test builds, no CI artifacts, no builds from a branch. Work lands on
@@ -81,8 +86,8 @@
   `xl` branch; the rules are AERA-Atari's
   `standards/ATARI-XL-GUIDELINES.md`). It is read-only here: change it
   in AERA-Atari and bring it in with `tools/sync-xl.sh` (commit as
-  AERA, as always). Something in xl/ that doesn't fit: tell the hub,
-  don't change the copy.
+  AERA, as always). Something in xl/ that doesn't fit: tell the AERA
+  Orchestrator, don't change the copy.
 - **The program is Mac/65 source** in `ASM/` (NAME.M65, no line
   numbers in git), built here with `xl/tools/mac65.py` and on the
   Atari with MAC/65 1.01; both give the same bytes. The main file
@@ -114,8 +119,8 @@
 
 EFTP_XL is in maintenance mode while EWeb, EPDF and EPlay go to 1.0 (AERA-Atari, ATARI-XL-GUIDELINES.md, section 10). Until Erez ends it:
 - No new features and no speed rounds of its own.
-- Every family rule holds as for the focus apps (decided 17 Nov 2026). The hub notifies EFTP_XL of each new or changed XL rule and each `xl/` fix: adopt the rule, or sync `xl/` with `tools/sync-xl.sh`, then run `make test` and the atari800 runs.
-- Whether such a change needs a release is reviewed with Erez: send the hub the candidate and what changed, and release when he says so.
+- Every family rule holds as for the focus apps (decided 17 Nov 2026). The AERA Orchestrator notifies EFTP_XL of each new or changed XL rule and each `xl/` fix: adopt the rule, or sync `xl/` with `tools/sync-xl.sh`, then run `make test` and the atari800 runs.
+- Whether such a change needs a release is reviewed with Erez: send the AERA Orchestrator the candidate and what changed, and release when he says so.
 - A fault that loses or damages data, a security fault, or a crash or breakage that stops users working (something outside included) gets a release of its own, at once, and its notes say why; other fixes ride the next release.
-- Nothing runs in the background; the session waits for Erez or the hub.
-- Only Erez's explicit word ends this mode. The hub passes it on quoting him.
+- Nothing runs in the background; the session waits for Erez or the AERA Orchestrator.
+- Only Erez's explicit word ends this mode. The AERA Orchestrator passes it on.
