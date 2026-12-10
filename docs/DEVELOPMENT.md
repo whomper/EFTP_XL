@@ -169,8 +169,20 @@ SpartaDOS 3.2 disk with the program, `AERA.FNT`, a site to fill in
 (`PI_IP`), the files to send (text, binary, empty, 64K, a folder with a
 folder in it) and `TESTPLAN.TXT`, the test plan in 38 columns: `TYPE
 TESTPLAN.TXT` on the Atari. Its source is
-[docs/TESTPLAN.TXT](TESTPLAN.TXT). Each release says whether it has
-been tried.
+[docs/TESTPLAN.TXT](TESTPLAN.TXT). The plan is run on a real Atari
+8-bit with a real FujiNet, as well as the checks above in the simulator
+and atari800; each release's notes say whether that run has been made.
+For 1.5 it is still to come, so no release claims it yet.
+
+**The cases the tests use.** Real-sized files against real servers,
+not made-up stand-ins:
+
+| Where | Transfers |
+|---|---|
+| `make test`, FTP (pyftpdlib) | 30,000- and 9,000-byte binaries down and up; 20K binary and 20K text (640 lines of 32 bytes) down and up with BASIC off, on, and with almost no free memory; a folder tree three deep down (`TREE/SUB/DEEP`) and two deep up; small text files with TAB and EOL; the server's own listings, with folders and names with spaces and lowercase (`Big File.bin`, `games/dig.xex`) |
+| `make test`, SFTP and FTPS (AERA Gateway's eftpgate, to paramiko's SFTP and pyftpdlib's FTPS servers) | a 5,000-byte binary from a folder, text down with the server's line ends, 3,000-byte binary and a text file up |
+| `make timing` | 20K and 64K binary and 20K text, down and up, BASIC off and on, against the last release |
+| `EFTPTEST.ATR` on the Atari | text, binary, an empty file, a 64K file and a folder with a folder in it, to and from the user's own server |
 
 ## Releases
 

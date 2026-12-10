@@ -89,7 +89,7 @@ The rest, and the full list, in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#source
 
 ## Tests
 
-`make test` runs every check; the atari800 runs and the real-hardware test plan are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#tests).
+`make test` runs every check in the simulator against real FTP, SFTP and FTPS servers; `make timing` compares the transfers with the last release. The atari800 runs, the cases the tests use and the test plan for a real Atari with FujiNet are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#tests).
 
 ## Licence
 
