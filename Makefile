@@ -31,9 +31,9 @@ AXSRCS     := $(patsubst %,xl/src/%.M65,$(shell sed -n \
 # its latest release (another program's release, never its main),
 # fetched by xl/tools/getrelease.py
 GWDIR      := bin/gateway
-GWFILES    := gateway/eftpgate.py gateway/aeragate.py gateway/test_eftpgate.py
+GWFILES    := gateway/eftpgate.py gateway/aeragate.py gateway/library.py gateway/word.py gateway/test_eftpgate.py
 
-.PHONY: all atr test dist version clean
+.PHONY: all atr test timing dist version clean
 
 all: $(PROGRAM)
 
@@ -75,6 +75,10 @@ test: $(PROGRAM) $(DISK) $(TESTDISK) $(GWDIR)/AERA-GATEWAY.VERSION
 	$(PYTHON) xl/tests/test_ax.py
 	$(PYTHON) xl/tests/test_sim.py
 	$(PYTHON) tools/test_sim.py
+
+# the release gate's timings, against the last release
+timing: $(PROGRAM)
+	$(PYTHON) tools/timing.py
 
 dist: $(PROGRAM) $(DISK) $(FONTFILE) $(TESTDISK)
 	rm -rf dist
