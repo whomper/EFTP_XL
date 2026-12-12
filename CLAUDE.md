@@ -10,11 +10,18 @@
   `EFTPXL.COM`, the disk `EFTPXL.ATR` (the sources and the program, so
   not `-SRC`; always this name), `AERA.FNT` and `EFTPTEST.ATR` (the
   test disk, with docs/TESTPLAN.TXT). Never reuse a number.
-- **Talking with Erez.** No progress or in-between messages: write to
-  him when he has to decide something, with a short context and the
-  decision. Findings: the information, your assessment, what he should
-  do. Messages to the AERA Orchestrator stay complete, with the
-  evidence.
+- **Talking with Erez** (decided 2026-12-12; AERA-Atari 494325fa, the
+  guidelines' "Messages to the owner"). Write to him only when a
+  milestone is reached (a release out, a phase done, a body of work
+  finished), when an analysis has reached its conclusion (what was
+  found, your assessment, what he should do), or when he has a
+  decision to make, with a short context. No intermediate steps or
+  progress logs ("started", "running", "committed to main, waits for
+  the release", "patch sent to the AERA Orchestrator", "nothing needed
+  from you"); that holds for the reply at the end of each turn too: a
+  turn with no milestone, conclusion or decision ends without a
+  message to him. Work between milestones goes to the AERA
+  Orchestrator, complete, with the evidence.
   **Who decides what** (decided 2026-10-31; the guidelines' "Who
   decides what"). Erez's part, put to him before the work as a
   decision with a short context:
