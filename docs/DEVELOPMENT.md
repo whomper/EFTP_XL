@@ -172,7 +172,8 @@ TESTPLAN.TXT` on the Atari. Its source is
 [docs/TESTPLAN.TXT](TESTPLAN.TXT). The plan is run on a real Atari
 8-bit with a real FujiNet, as well as the checks above in the simulator
 and atari800; each release's notes say whether that run has been made.
-For 1.5 it is still to come, so no release claims it yet.
+1.5 has passed the whole plan on an Atari XL with a FujiNet (12 Dec
+2026).
 
 **The cases the tests use.** Real-sized files against real servers,
 not made-up stand-ins:
