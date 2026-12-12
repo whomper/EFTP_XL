@@ -123,7 +123,7 @@ every FTP command sent.
 **The checks.** `make test` runs xl's own tests, then
 `tools/test_sim.py`: the program that way against an FTP server it
 starts, looking at the screen, at memory and at the files on both
-sides, 121 checks:
+sides, 122 checks:
 
 | | |
 |---|---|
@@ -134,7 +134,7 @@ sides, 121 checks:
 | New, rename, delete | folders and files on the Atari and on the server |
 | DOS 2.5 | its listing; no folders made, none sent, and the error's text |
 | RESET | back to the main screen, disconnected, `N1:` and `N2:` closed, the keys working; ^Q still back to DOS |
-| HELP, the font | the About lines; `AERA.FNT` read below the screen and its icons used, set again after RESET without reading it again, DOS's font back on quit; without it the ROM font and its icons; no font in the program |
+| HELP, the font | every key the main screen takes, and the About lines; `AERA.FNT` read below the screen and its icons used, set again after RESET without reading it again, DOS's font back on quit; without it the ROM font and its icons; no font in the program |
 | ESC and BREAK | each cancels as "no": new folder, rename, delete, HELP, the Sites screen, a site's edit, delete and new, the replace question, the password question; each stops a transfer |
 | The test disk | `EFTPTEST.ATR` clean, with the files the test plan needs |
 | Disk access | 20K down and up, binary and text: the file opened once, 2 PUTs or GETs with BASIC off and 3 on, through the memory above the program; nothing below MEMLO and not the font changed; with MEMTOP just above the program, 256 bytes at a time; after an upload the Atari not read again; a site saved not read back |

@@ -1,5 +1,5 @@
 ;
-; EQUATES.M65 - EFTP_XL 1.5
+; EQUATES.M65 - EFTP_XL 1.6
 ; OS addresses, zero page, constants
 ; Copyright (C) 2026 AERA | Erez Yaary
 ;
@@ -119,7 +119,7 @@ MODEBIN  =   0          ; site's Files: binary
 MODETEXT =   1          ; text
 MODETYPE =   2          ; by extension
 PROFTP   =   0          ; site's Protocol:
-PROSFTP  =   1          ; through the Pi
+PROSFTP  =   1          ; through the Gateway
 PROFTPS  =   2          ; gateway, eftpgate
 GWLEN    =   38         ; GW, with its 0
 MAXSITES =   8

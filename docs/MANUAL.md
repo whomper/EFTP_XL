@@ -120,7 +120,7 @@ Notes:
 - On an error the info line says what went wrong: the server's own
   reply (`530 Login incorrect`), or the Atari's own error with its text
   (`NOTES.TXT: Disk full`).
-- The program takes `$1E00`-`$770C` (the program and its variables),
+- The program takes `$1E00`-`$776F` (the program and its variables),
   over EDOS and above the MEMLO of DOS 2.5 (`$1CFC`) and SpartaDOS 3.2
   (`$17A2`), and the font the 1K just below the screen (`$9800` with
   BASIC on, `$B800` with it off), so BASIC can stay on. If a DOS's

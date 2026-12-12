@@ -4,8 +4,8 @@ Copyright (C) 2026 AERA | Erez Yaary
 Boot this disk in D1: (SpartaDOS 3.2)
 with the FujiNet on, and a plain FTP
 server on your network (the README
-says how); 7 also needs the Pi
-gateway and an SFTP server.
+says how); 7 also needs the AERA
+Gateway and an SFTP server.
 Tick each one; note what you saw when
 it isn't as written.
 
@@ -38,8 +38,10 @@ ON THE DISK
     RENAME AERA.OFF AERA.FNT after.
 
 2 HELP
-[ ] HELP (or ?): the keys, then
-    EFTP_XL @VERSION@, File transfer over
+[ ] HELP (or ?): every key of the
+    main screen, ESC, BREAK and RESET
+    too, then EFTP_XL @VERSION@, File
+    transfer over
     FujiNet, the copyright line,
     GPL-2.0-or-later, the GitHub page.
 [ ] Any key: back.
@@ -96,12 +98,13 @@ ON THE DISK
 [ ] RESET at the sites screen and at
     HELP: the main screen.
 
-7 SFTP (THE PI GATEWAY)
-[ ] On the Pi, in AERA-Gateway:
+7 SFTP (THE AERA GATEWAY)
+[ ] On the AERA Gateway:
     sudo gateway/aera-gateway
     install ftp
-[ ] ^K, ^G: the Pi's address (PI_IP),
-    RETURN.
+[ ] ^K: "Pick a site. ^G: the AERA
+    Gateway". ^G: the Gateway's
+    address, RETURN.
 [ ] ^N: your SFTP server's name, port
     blank (22), user and password,
     Protocol SFTP (SPACE), RETURN.

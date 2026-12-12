@@ -1,5 +1,5 @@
 ;
-; SITES.M65 - EFTP_XL 1.5
+; SITES.M65 - EFTP_XL 1.6
 ; The Sites screen and EFTPXL.CFG
 ; Copyright (C) 2026 AERA | Erez Yaary
 ;
@@ -356,7 +356,7 @@ SROOM1   LDA #<[SPOOL+SPOOLSZ]
 CFGNOTE  .BYTE "; EFTPXL.CFG - EFTP_XL's sites",EOL
          .BYTE "; name|server|port|user|password|",EOL
          .BYTE "; folder|Atari folder|mode|protocol",EOL
-         .BYTE "; @: the Pi gateway, address:port",EOL
+         .BYTE "; @: the AERA Gateway, address:port",EOL
          .BYTE "; a password here is plain text",EOL
 CFGNOTEN =   *-CFGNOTE
 ;
@@ -758,7 +758,7 @@ SITES1   LDA SCUR
          LDY #>LKEYS
          JSR KEYBAR
          JSR INFOI
-         .BYTE "Pick a site. ^G: the Pi gateway",0
+         .BYTE "Pick a site. ^G: the AERA Gateway",0
          JSR KEYGET
          CMP #KESC
          BNE SITES2
@@ -859,7 +859,7 @@ SITES8A  LDA SCOUNT
          DEC SCUR           ; was the last
 SITES11  JMP SITES1
 ;
-; ^G: the Pi gateway, for SFTP and
+; ^G: the AERA Gateway, for SFTP and
 ; FTPS sites, edited and saved; ESC
 ; reads it back as it was
 ;
@@ -872,7 +872,7 @@ SITESG   CMP #7
          LDA #>GW
          STA ASKB+1
          JSR ASKI
-         .BYTE "Pi gateway:",0
+         .BYTE "AERA Gateway:",0
          BEQ SITESG1        ; ESC
          LDA #$FF           ; no site changed
          STA SEDI

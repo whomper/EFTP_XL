@@ -331,6 +331,12 @@ def main():
         t = shots[2]
         check('About in HELP', 'EFTP_XL ' in t and 'Erez Yaary' in t
               and 'GPL-2.0-or-later' in t and 'github.com/whomper/EFTP_XL' in t, t)
+        # every key the main screen takes is in HELP (KEYS in UI.M65,
+        # 1-8 and A-Z, ESC/BREAK, RESET)
+        keys = ['^K ^D', 'RETURN', 'SPACE ^A', '^T', '- = + *', 'TAB', 'BKSP',
+                '1-8 A-Z', '^N ^E', 'DEL ^R', 'ESC', 'BREAK', '^Q RESET', 'HELP ?']
+        check('HELP: every key', all(k in t for k in keys),
+              [k for k in keys if k not in t])
 
         # the load check (xl's AXLOAD): MEMLO above $1E00, nothing loaded
         s = sim.Sim(XEX, [], 0x1E01, sim.FujiNet(), sim.Disks({1: d1}))
@@ -435,7 +441,7 @@ def main():
         else:
             check('test disk: made', False, td)
 
-        # SFTP and FTPS through the Pi gateway: AERA-Gateway's eftpgate
+        # SFTP and FTPS through the AERA Gateway: AERA-Gateway's eftpgate
         # (its release, in bin/gateway) in front of the SFTP and FTPS
         # servers of its own tests; ^G sets the gateway, a site's
         # Protocol picks the way, and EFTP_XL logs in to eftpgate as
@@ -459,7 +465,7 @@ def main():
             gport, sport, fport = gw.stdout.readline().split()
             gport, sport, fport = gport.decode(), sport.decode(), fport.decode()
             no_gw = run('^K^NS\\n127.0.0.1\\n\\natari\\nfalcon\\n\\n\\n\\n \\n\\n\\s^Q', gd1)
-            check('SFTP: no gateway yet, says so', 'No Pi gateway yet' in no_gw[0],
+            check('SFTP: no gateway yet, says so', 'No AERA Gateway yet' in no_gw[0],
                   no_gw[0][:200])
             os.remove(os.path.join(gd1, 'EFTPXL.CFG'))
             sftp = (f'^K^G127.0.0.1:{gport}\\n'
