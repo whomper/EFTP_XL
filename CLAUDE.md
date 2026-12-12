@@ -20,8 +20,13 @@
   the release", "patch sent to the AERA Orchestrator", "nothing needed
   from you"); that holds for the reply at the end of each turn too: a
   turn with no milestone, conclusion or decision ends without a
-  message to him. Work between milestones goes to the AERA
-  Orchestrator, complete, with the evidence.
+  message to him. A turn woken by a background task, a run's end, a
+  monitor or another session's message that reaches none of those
+  ends with no text at all: no "still running", "waiting for X" or
+  "nothing needs your decision" line, never the same status line
+  twice, no summary of what was just checked (AERA-Atari a29aa2d6).
+  Work between milestones goes to the AERA Orchestrator, complete,
+  with the evidence.
   **Who decides what** (decided 2026-10-31; the guidelines' "Who
   decides what"). Erez's part, put to him before the work as a
   decision with a short context:
