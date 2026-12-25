@@ -370,9 +370,9 @@ def main():
         before, cfg_before = atari(), open(cfg, 'rb').read()
         for key, kname in (('\\e', 'ESC'), ('\\k', 'BREAK')):
             shots = run(f'^NXYZ{key}\\s^Q', d1)
-            check(f'{kname}: new folder cancelled', atari() == before, str(atari()))
+            check(f'{kname}: new folder canceled', atari() == before, str(atari()))
             shots = run(f'D^EZZ{key}\\s^Q', d1)
-            check(f'{kname}: rename cancelled', atari() == before, str(atari()))
+            check(f'{kname}: rename canceled', atari() == before, str(atari()))
             shots = run(f'D\\x{key}\\s^Q', d1)
             check(f'{kname}: delete Y/N is no', atari() == before, str(atari()))
             shots = run(f'\\h\\s{key}\\s^Q', d1)
@@ -383,11 +383,11 @@ def main():
             check(f'{kname}: Sites back', 'Sites' in shots[0] and 'DIGDUG.XEX' in shots[1],
                   shots[1][:200])
             shots = run(f'^K^Enew{key}\\s^Q', d1)
-            check(f'{kname}: site edit cancelled', open(cfg, 'rb').read() == cfg_before)
+            check(f'{kname}: site edit canceled', open(cfg, 'rb').read() == cfg_before)
             shots = run(f'^K\\x{key}\\s^Q', d1)
             check(f'{kname}: site delete Y/N is no', open(cfg, 'rb').read() == cfg_before)
             shots = run(f'^K^Nnew{key}\\s^Q', d1)
-            check(f'{kname}: new site cancelled', open(cfg, 'rb').read() == cfg_before)
+            check(f'{kname}: new site canceled', open(cfg, 'rb').read() == cfg_before)
             shots = run(f'^K\\n\\wB\\n{key}\\w\\s^Q', d1)
             check(f'{kname}: replace Y/N is no, the queue stopped',
                   'Stopped' in shots[0] and atari() == before, shots[0][:120])
@@ -395,13 +395,13 @@ def main():
                 and os.path.exists(os.path.join(d1, 'BIGFILE.BIN')) else None
             shots = run(f'^K\\n\\w\\tD\\n\\nD\\nY{key}\\w\\s^Q', d1)
             check(f'{kname}: a transfer stopped', 'Stopped' in shots[0], shots[0][:120])
-        # a site without its password: the question, cancelled
+        # a site without its password: the question, canceled
         site_line = [x for x in cfg_before.split(b'\x9b') if x and not x.startswith(b';')][0]
         f = site_line.split(b'|')
         open(cfg, 'wb').write(b'|'.join(f[:4] + [b''] + f[5:]) + b'\x9b')
         for key, kname in (('\\e', 'ESC'), ('\\k', 'BREAK')):
             shots = run(f'^K\\n\\s{key}\\w\\s^Q', d1)
-            check(f'{kname}: password question cancelled', 'Password for' in shots[0]
+            check(f'{kname}: password question canceled', 'Password for' in shots[0]
                   and 'games' not in shots[1] and not LAST.fujinet.conn, shots[1][:200])
         open(cfg, 'wb').write(cfg_before)
 

@@ -124,7 +124,7 @@ ON THE DISK
 
 9 QUIT
 [ ] ^Q: back at DOS, its own font and
-    colours.
+    colors.
 [ ] RESET now: DOS again, not
     EFTP_XL (DOSINI is DOS's again).
 

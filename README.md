@@ -91,7 +91,7 @@ The rest, and the full list, in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#source
 
 `make test` runs every check in the simulator against real FTP, SFTP and FTPS servers; `make timing` compares the transfers with the last release. The atari800 runs, the cases the tests use and the test plan for a real Atari with FujiNet are in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md#tests).
 
-## Licence
+## License
 
 GNU General Public License, version 2 or later: see [COPYING](COPYING).
 Copyright (C) 2026 AERA | Erez Yaary. `EFTPXL.ATR` carries SpartaDOS

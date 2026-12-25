@@ -695,7 +695,7 @@ SEDIT5B  STA (SITEP),Y
 SEDITJ   JMP SEDIT1         ; for far branches
 SEDIT6   CMP #KESC
          BNE SEDIT7
-         CLC                ; cancelled
+         CLC                ; canceled
          RTS
 SEDIT7   CMP #KUP
          BNE SEDIT8
@@ -805,7 +805,7 @@ SITES5   CMP #14            ; ^N
 SITES6   JSR SHLIST         ; A=SCOUNT: cursor
          LDX SCOUNT         ; on the new one
          JSR SEDIT
-         BCC SITESJ         ; cancelled
+         BCC SITESJ         ; canceled
          LDA SCOUNT
          STA SCUR
          LDA #0             ; BUF, added

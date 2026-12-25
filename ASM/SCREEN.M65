@@ -8,7 +8,7 @@
 ; screen: row table, cleared, the
 ; font (AERA.FNT below the screen if
 ; it is there, else the ROM's) with
-; the icons for it, the colours (the
+; the icons for it, the colors (the
 ; old ones kept)
 ;
 SCRINIT  LDA CHBAS
@@ -65,7 +65,7 @@ SCRI4    LDA ICONSET,X      ; to ICFOLD..ICSHADE
          STA COLOR4
          RTS
 ;
-; SCRDONE - DOS's font and colours
+; SCRDONE - DOS's font and colors
 ; back, screen cleared by E:
 ;
 SCRDONE  LDA OCHBAS

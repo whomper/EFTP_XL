@@ -9,7 +9,7 @@ Atari OS calls stood in for) and EFTP_XL's FujiNet (tools/fujinet.py):
 - the keyboard: keys come from a script, through CH and K:'s get-byte;
   "\\h" is HELP, "\\!" RESET;
 - the screen is read from screen memory (SAVMSC), and drawn as the Atari
-  shows it, in the program's own font and colours;
+  shows it, in the program's own font and colors;
 - CIO: E: output is kept; D1:..D8: are folders on this machine, listed
   as SpartaDOS 3 (or DOS 2.5) lists them;
 - SIO is a FujiNet: $70 answers Get Adapter Config, $71.. ($71 = N1:,
